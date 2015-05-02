@@ -59,4 +59,4 @@ The Config class provides a way to set or get configuration key->value pairs tho
 ## Application Flow
 
 
-## How it was made
+## Workflow
