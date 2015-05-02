@@ -59,6 +59,13 @@ The _View_ class takes an template file and an array of data and parses the temp
 * **Config**
 The _Config_ class provides a way to set or get configuration key->value pairs thourhgout the application.
 
-
 ## Application Flow
+
+When the _PunyMVC->run()_ method is called, the following workflow is executed:
+
+1. The _PunyMVC_ object instances a _Router_ object and a _Request_ object and calls the _Router->getRouteAction()_ method, passing along the _Request_ object.
+2. The _Router_ inspects the _Request_ to find a matching route, and returns an generic object back to the _PunyMVC_ object, containing the path, class and method of the appropriate _Controller_.
+3. The _PunyMVC_ class instances the controller and calls its method, passing along the _Request_ object and a new _Response_ Object.
+4. From here on is it up to the developer's code... The controller's parent _Controller_ base class extends the _Loader_ class, providing him with easy means to access models, libraries, and configuration items. As the _Request_ and _Response_ objects are required parameters of the _Controller_ base class, the developer can also get _Request_ information, and use the _Response_ object to manipulate output such as sending response headers, setting raw output or executing views.
+5. That's it!
 
