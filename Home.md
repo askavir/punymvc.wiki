@@ -34,27 +34,27 @@ This is a default directory structure for a PunyMVC application.
 
 ### Core Classes:
 
-* Request 
+* **Request**
 The Request class represents a HTTP request, and has method to access request information like request headers, request method, POST or GET params, raw request body, etc.
-* Response
+* **Response**
 The Response class represents a HTTP response, and handles all the output like HTTP headers, Status Codes, raw output or MVC Views.
-* PunyMVC
+* **PunyMVC**
 This is the framework main class. To start a PunyMVC application you must create a PunyMVC instance. It has methods to set routes, configure database access, add configuration settings, etc. In the end, call the PunyMVC->run() method and let it handle your requests. 
-* Router
+* **Router**
 The Router class takes a Request and tries to match one of the specified routes with the Request Uri to find an appropriate controller to process the request.
-* Controller
+* **Controller**
 The controller class is the heart of your application. THe PunyMVC object, after locating a suitable controller for the request, will instance it and call the defined method, passing along the Request Object and a new, (almost) empty Response Object. All developer created controllers must extend this Controller class. THis class extends the Loader class, so that developers can access Models, Libraries and Configuration items within their controllers.
-* Library
+* **Library**
 The Library class is a parent for developer created custom classes, or libraries. It extends the Loader class, so developers can access other Libraries, Models or Configuration items from whitin their own libraries. Developer libraries must extend this Library class.
-* Model
+* **Model**
 THe Model class is a parent class for developer created Models. It also extends the Loader class, granting access toi other Models, Libraries and Cnfiguration Items, and also provider access to the Database class.
-* Database
+* **Database**
 The Database class returns singleton instances of database connections. Currently it returns a singleton PDO object. Develeopers must first supply connection configuration parameters to access this class. Multiple database singletons are supported via named instances.
-* Loader
+* **Loader**
 The Loader class is a parent class for Controller, Model and Library classes. It provided a way to load singleton instances of Libraries and Models, as well as access to Configuration Items.
-* View
+* **View**
 The View class takes an template file and an array of data and parses the template using the data array as variables. The View instance belongs to the Response object.
-* Config
+* **Config**
 The Config class provides a way to set or get configuration key->value pairs thourhgout the application.
 ## Application Flow
 
